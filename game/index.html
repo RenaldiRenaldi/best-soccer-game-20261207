@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+  <meta name="theme-color" content="#281544">
+  <title>Sunset Street — Pass to Power</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#160f26;color:#fff4da;font-family:Arial,sans-serif;overflow:hidden;touch-action:none}
+    main{height:100dvh;display:grid;place-items:center}canvas{width:min(100vw,160dvh);height:auto;max-height:100dvh;display:block;outline:none}
+    #touch{display:none;position:fixed;inset:auto 12px 12px;justify-content:space-between;pointer-events:none}button{font:700 13px Arial;color:#fff4da;background:#281544d9;border:2px solid #ffc16d;border-radius:16px;min-width:58px;min-height:48px;touch-action:none;pointer-events:auto}
+    .pad{display:grid;grid-template-columns:repeat(3,48px);gap:3px}.pad button{min-width:48px}.actions{display:grid;grid-template-columns:repeat(2,65px);gap:6px}
+    @media(pointer:coarse){#touch{display:flex}canvas{margin-top:-70px}}
+  </style>
+</head>
+<body><main><canvas id="game" width="1280" height="800" tabindex="0" aria-label="Sunset Street soccer. Enter to start, arrows to move, X pass, hold and release Space shoot, Shift sprint, Z tackle. Escape pause."></canvas></main>
+<div id="touch"><div class="pad"><span></span><button data-key="ArrowUp">▲</button><span></span><button data-key="ArrowLeft">◀</button><button data-key="Enter">GO</button><button data-key="ArrowRight">▶</button><span></span><button data-key="ArrowDown">▼</button></div><div class="actions"><button data-key="KeyX">PASS</button><button data-key="Space">SHOOT</button><button data-key="ShiftLeft">SPRINT</button><button data-key="KeyZ">PRESS</button></div></div>
+<script type="module" src="./src/main.js"></script></body>
+</html>
