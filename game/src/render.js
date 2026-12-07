@@ -124,6 +124,11 @@ export function drawPlayer(c,p,w,index,options={}){
     rect(c,-26,38,52,3,'#382a44',2);rect(c,-26,38,52*p.stamina/100,3,kit,2);
   }
   if(p.beaten>0)text(c,'!',27,-65,22,'#ffd98c','center');
+  const carrier=w.players[w.ball.owner];
+  if(w.mode==='play'&&carrier?.team===0&&p.team===0&&index!==w.ball.owner){
+    rect(c,-38,-118,76,23,'#fff0c9',6);text(c,'X / HERE!',0,-102,12,C.ink,'center',900);
+    path(c,[[-5,-96],[5,-96],[0,-90]],'#fff0c9');
+  }
   c.restore();
 }
 function drawBall(c,w){
