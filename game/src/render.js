@@ -93,7 +93,9 @@ function drawGoal(c,side){
 export function drawPlayer(c,p,w,index,options={}){
   const pos=options.pos||project(p.x,p.y),x=pos.x,y=pos.y;
   const kit=p.team===0?C.orange:C.teal,outline='#392139';
-  const stride=p.run?Math.sin(p.run)*5:0;
+  // Follow-through lasts only while this player's real shot is in flight.
+  const shooting=w.mode==='play'&&w.ball.flight?.kind==='shot'&&w.ball.flight.from===index;
+  const stride=shooting?13:p.run?Math.sin(p.run)*5:0;
   c.save();c.translate(x,y);
   c.fillStyle='#503b4940';c.beginPath();c.ellipse(1,6,25,7,0,0,Math.PI*2);c.fill();
   if(index===w.controlled&&w.mode==='play'){
@@ -104,7 +106,7 @@ export function drawPlayer(c,p,w,index,options={}){
     const leg=side*9,dy=side*stride;
     line(c,leg,-20,leg+dy,-3,outline,12);line(c,leg,-20,leg+dy,-3,p.skin,8);
     line(c,leg+dy,-7,leg+dy,0,'#fff2d0',8);rect(c,leg+dy-6,-1,15,7,outline,3);
-    const armY=options.lift?-76:-31+side*stride;
+    const armY=options.lift?-76:shooting?-44+side*8:-31+side*stride;
     line(c,side*16,-48,side*25,armY,outline,12);line(c,side*16,-48,side*25,armY,p.skin,8);
     circle(c,side*25,armY,5,p.skin);
   }
@@ -149,14 +151,17 @@ function drawBall(c,w){
       path(c,[[p.x+Math.cos(a)*9,p.y+Math.sin(a)*9],[p.x+Math.cos(a)*r,p.y+Math.sin(a)*r-12],[p.x+Math.cos(a+.6)*15,p.y+Math.sin(a+.6)*15]],i%2?'#ff7a1a':'#ffe272');
     }
   }
+  c.save();
+  if(b.flight?.kind==='pass'){c.translate(p.x,p.y);c.scale(1.15,1.15);c.translate(-p.x,-p.y);}
   circle(c,p.x,p.y,14,'#302039');circle(c,p.x-1,p.y-2,12,'#fff9e9');
   const poly=[];for(let i=0;i<5;i++){const a=i*Math.PI*2/5-.3;poly.push([p.x+Math.cos(a)*5.8,p.y-2+Math.sin(a)*5.8]);}path(c,poly,'#302039');
   for(let i=0;i<5;i++){const a=i*Math.PI*2/5-.3;line(c,p.x+Math.cos(a)*6,p.y-2+Math.sin(a)*6,p.x+Math.cos(a)*12,p.y-2+Math.sin(a)*12,'#302039',1.5);}
   circle(c,p.x-5,p.y-7,2,'#ffffff');
+  c.restore();
 }
 function drawPassArc(c,w){
   const f=w.ball.flight;if(f?.kind!=='pass')return;
-  c.save();c.setLineDash([6,8]);c.strokeStyle='#fff7c9c9';c.lineWidth=3;c.beginPath();
+  c.save();c.setLineDash([10,5]);c.lineCap='round';c.strokeStyle='#fffbe3';c.lineWidth=5;c.shadowColor='#ffdf73';c.shadowBlur=12;c.beginPath();
   for(let i=0;i<=40;i++){const t=i/40,p=project(f.sx+(f.tx-f.sx)*t,f.sy+(f.ty-f.sy)*t,Math.sin(t*Math.PI)*f.rise);if(i)c.lineTo(p.x,p.y);else c.moveTo(p.x,p.y);}c.stroke();c.restore();
   const p=project(f.tx,f.ty);c.beginPath();c.ellipse(p.x,p.y,26,10,0,0,Math.PI*2);c.strokeStyle='#ffefb5';c.lineWidth=2;c.stroke();
 }
