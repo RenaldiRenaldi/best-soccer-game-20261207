@@ -72,21 +72,22 @@ function drawCourt(c){
   line(c,104,711,1176,711,'#ab784e',7);line(c,104,707,1176,707,'#f6d494',2);
 }
 function drawGoal(c,side){
+  const height=118;
   const x=side===0?0:1000,sgn=side===0?-1:1;
   const a=project(x,155),b=project(x,325),backA={x:a.x+sgn*49,y:a.y-14},backB={x:b.x+sgn*49,y:b.y-14};
-  path(c,[[a.x,a.y-82],[b.x,b.y-82],[backB.x,backB.y-82],[backA.x,backA.y-82]],'#fff1c020');
-  path(c,[[backA.x,backA.y-82],[backB.x,backB.y-82],[backB.x,backB.y],[backA.x,backA.y]],'#54385638');
+  path(c,[[a.x,a.y-height],[b.x,b.y-height],[backB.x,backB.y-height],[backA.x,backA.y-height]],'#fff1c020');
+  path(c,[[backA.x,backA.y-height],[backB.x,backB.y-height],[backB.x,backB.y],[backA.x,backA.y]],'#54385638');
   for(let i=0;i<=8;i++){
     const t=i/8,xx=backA.x+(backB.x-backA.x)*t,yy=backA.y+(backB.y-backA.y)*t;
-    line(c,xx,yy,xx,yy-82,'#fff1c07a',1);
+    line(c,xx,yy,xx,yy-height,'#fff1c07a',1);
   }
-  for(let i=0;i<=6;i++)line(c,backA.x,backA.y-i*13.6,backB.x,backB.y-i*13.6,'#fff1c07a',1);
-  for(const p of [a,b]){const back=p===a?backA:backB;line(c,p.x,p.y-82,back.x,back.y-82,'#b8874f',5);line(c,p.x,p.y,back.x,back.y,'#a97946',4);}
+  for(let i=0;i<=6;i++)line(c,backA.x,backA.y-i*height/6,backB.x,backB.y-i*height/6,'#fff1c07a',1);
+  for(const p of [a,b]){const back=p===a?backA:backB;line(c,p.x,p.y-height,back.x,back.y-height,'#b8874f',5);line(c,p.x,p.y,back.x,back.y,'#a97946',4);}
   for(const p of [a,b]){
-    line(c,p.x+2,p.y+3,p.x+2,p.y-84,'#523c40',10);line(c,p.x,p.y,p.x,p.y-84,'#e9c180',7);line(c,p.x-2,p.y-3,p.x-2,p.y-83,'#fff0b9',2);
-    for(let i=0;i<5;i++)line(c,p.x-4,p.y-i*18,p.x+4,p.y-i*18,'#977044',2);
+    line(c,p.x+2,p.y+3,p.x+2,p.y-height,'#523c40',10);line(c,p.x,p.y,p.x,p.y-height,'#e9c180',7);line(c,p.x-2,p.y-3,p.x-2,p.y-height,'#fff0b9',2);
+    for(let i=0;i<6;i++)line(c,p.x-4,p.y-i*21,p.x+4,p.y-i*21,'#977044',2);
   }
-  line(c,a.x,a.y-83,b.x,b.y-83,'#523c40',11);line(c,a.x,a.y-84,b.x,b.y-84,'#edca88',7);
+  line(c,a.x,a.y-height,b.x,b.y-height,'#523c40',11);line(c,a.x,a.y-height-1,b.x,b.y-height-1,'#edca88',7);
   const label=project(x,370);text(c,side===0?'CREW':'KINGS',label.x+sgn*25,label.y+8,13,side===0?C.orange:C.teal,'center');
 }
 export function drawPlayer(c,p,w,index,options={}){
