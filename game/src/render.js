@@ -141,17 +141,22 @@ function drawBall(c,w){
   if(b.flight||fire){
     const trail=b.trail;
     for(let i=0;i<trail.length;i++){
-      const q=project(trail[i].x,trail[i].y,trail[i].z);circle(c,q.x,q.y,(i+2)*.7,fire?`rgba(255,121,26,${i/trail.length*.55})`:`rgba(255,249,210,${i/trail.length*.4})`);
+      const q=project(trail[i].x,trail[i].y,trail[i].z);
+      // Keep the full recorded fire trail visible, including its oldest samples.
+      const alpha=b.fire ? .3+i/trail.length*.6 : i/trail.length*.55;
+      circle(c,q.x,q.y,(i+2)*(b.fire?1.4:.7),fire?`rgba(255,121,26,${alpha})`:`rgba(255,249,210,${i/trail.length*.4})`);
     }
   }
   if(fire){
-    const glow=c.createRadialGradient(p.x,p.y,5,p.x,p.y,48);glow.addColorStop(0,'#ffef75dd');glow.addColorStop(.4,'#ff801e99');glow.addColorStop(1,'#ff801e00');circle(c,p.x,p.y,48,glow);
+    const radius=b.fire?68:48;
+    const glow=c.createRadialGradient(p.x,p.y,5,p.x,p.y,radius);glow.addColorStop(0,'#ffef75dd');glow.addColorStop(.4,b.fire?'#ff9b25dd':'#ff801e99');glow.addColorStop(1,'#ff801e00');circle(c,p.x,p.y,radius,glow);
     for(let i=0;i<7;i++){
-      const a=i*.9+w.elapsed*4,r=20+Math.sin(i*5+w.elapsed*9)*7;
+      const a=i*.9+w.elapsed*4,r=(b.fire?35:20)+Math.sin(i*5+w.elapsed*9)*7;
       path(c,[[p.x+Math.cos(a)*9,p.y+Math.sin(a)*9],[p.x+Math.cos(a)*r,p.y+Math.sin(a)*r-12],[p.x+Math.cos(a+.6)*15,p.y+Math.sin(a+.6)*15]],i%2?'#ff7a1a':'#ffe272');
     }
   }
   c.save();
+  if(b.fire){c.translate(p.x,p.y);c.scale(1.45,1.45);c.translate(-p.x,-p.y);c.shadowColor='#ffe36b';c.shadowBlur=18;}
   if(b.flight?.kind==='pass'){c.translate(p.x,p.y);c.scale(1.15,1.15);c.translate(-p.x,-p.y);}
   circle(c,p.x,p.y,14,'#302039');circle(c,p.x-1,p.y-2,12,'#fff9e9');
   const poly=[];for(let i=0;i<5;i++){const a=i*Math.PI*2/5-.3;poly.push([p.x+Math.cos(a)*5.8,p.y-2+Math.sin(a)*5.8]);}path(c,poly,'#302039');
