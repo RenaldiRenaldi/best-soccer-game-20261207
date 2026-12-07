@@ -1,7 +1,7 @@
 // Small original Web Audio cues; no downloaded assets and no audio before a gesture.
 export function createAudio(){
   let ctx=null,muted=false;
-  function unlock(){if(!ctx)ctx=new AudioContext();if(ctx.state==='suspended')ctx.resume();}
+  function unlock(){if(!globalThis.AudioContext)return;if(!ctx)ctx=new AudioContext();if(ctx.state==='suspended')ctx.resume();}
   function tone(hz,length,type='sine',gain=.08,delay=0){
     if(!ctx||muted)return;
     const at=ctx.currentTime+delay,o=ctx.createOscillator(),v=ctx.createGain();o.type=type;

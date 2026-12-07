@@ -1,4 +1,4 @@
-import { RIVALS } from './config.js';
+import { RIVALS, MATCH_SECONDS } from './config.js';
 export function createWorld() {
   const w = { mode:'cup', cup:0, wins:[], score:[0,0], points:[0,0], flow:[0,0], chain:[0,0], streak:[0,0],
     time:90, elapsed:0, golden:false, celebration:0, charge:0, controlled:0, paused:false,
@@ -20,7 +20,7 @@ export function kickoff(w, team=0) {
   w.controlled=0;w.flow=[0,0];w.chain=[0,0];w.charge=0;
 }
 export function resetMatch(w) {
-  w.score=[0,0];w.points=[0,0];w.streak=[0,0];w.time=90;w.golden=false;
+  w.score=[0,0];w.points=[0,0];w.streak=[0,0];w.time=MATCH_SECONDS;w.golden=false;
   w.elapsed=0;w.celebration=0;w.lastGoal=null;w.winner=null;w.events=[];
   w.message='PASS. MOVE. IGNITE.';w.messageTime=2;w.mode='play';w.paused=false;
   kickoff(w);

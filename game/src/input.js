@@ -6,6 +6,7 @@ export function createInput(canvas) {
   window.addEventListener('keydown',e=>{if(keys.includes(e.code)){e.preventDefault();down(e.code);}});
   window.addEventListener('keyup',e=>{if(keys.includes(e.code)){e.preventDefault();up(e.code);}});
   window.addEventListener('blur',()=>{for(const k of held)up(k);});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)for(const k of held)up(k);});
   for(const button of document.querySelectorAll('[data-key]')){
     button.addEventListener('pointerdown',e=>{e.preventDefault();button.setPointerCapture(e.pointerId);down(button.dataset.key);});
     for(const event of ['pointerup','pointercancel','lostpointercapture'])button.addEventListener(event,()=>up(button.dataset.key));

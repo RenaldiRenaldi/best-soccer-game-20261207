@@ -1,3 +1,4 @@
 out/
 node_modules/
 verification-local/
+.DS_Store

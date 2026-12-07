@@ -162,7 +162,7 @@ function drawScoreboard(c,w){
   text(c,String(w.score[0]),569,92,43,C.chalk,'center',900);text(c,'–',640,86,29,'#8e6b93','center');text(c,String(w.score[1]),711,92,43,C.chalk,'center',900);
   text(c,`${String(w.points[0]).padStart(4,'0')} PTS`,447,88,15,'#e5c2af','center');text(c,`${String(w.points[1]).padStart(4,'0')} PTS`,833,88,15,'#e5c2af','center');
   rect(c,580,112,120,39,w.golden?'#ff7a1a':'#ffe4ac',0);
-  const seconds=Math.ceil(w.time);text(c,w.golden?'GOLDEN':`${String(Math.floor(seconds/60)).padStart(2,'0')}:${String(seconds%60).padStart(2,'0')}`,640,140,w.golden?17:26,C.ink,'center',900);
+  const seconds=Math.ceil(w.time-1e-7);text(c,w.golden?'GOLDEN':`${String(Math.floor(seconds/60)).padStart(2,'0')}:${String(seconds%60).padStart(2,'0')}`,640,140,w.golden?17:26,C.ink,'center',900);
   text(c,'SUNSET SHORE CUP',1242,44,14,'#ffe4ac','right');text(c,`0${w.cup+1} / 03`,1242,72,26,C.chalk,'right',900);
   text(c,w.golden?'NEXT GOAL WINS':'90 SECONDS / FIRST TO FIVE',1242,95,10,'#f4bca8','right');
 }
@@ -178,13 +178,13 @@ function drawHUD(c,w){
   text(c,`STREAK ×${Math.max(1,w.streak[0])}`,611,745,12,'#bda5c3');text(c,`${w.points[0]} PTS`,611,774,22,'#ffe4ac');
   text(c,'HOLD SPACE / POWER',793,745,12,'#bda5c3');rect(c,793,757,165,12,'#52405f',3);rect(c,793,757,165*w.charge,12,w.flow[0]===3?'#ffbb43':'#fff0cd',3);
   text(c,'X  PASS     Z  PRESS',1003,746,13,C.chalk);text(c,'SHIFT  SPRINT',1003,770,13,'#c4a8ce');
-  rect(c,0,784,1280,16,'#f3d38c');text(c,'CHAIN THREE PASSES TO UNLOCK FIRE.',640,797,12,C.ink,'center',900);
+  rect(c,0,780,1280,20,'#f3d38c');text(c,'CHAIN THREE PASSES TO UNLOCK FIRE.',640,796,17,C.ink,'center',900);
 }
 function drawBanner(c,w){
   if(w.lastGoal&&(w.celebration>0||w.mode==='play')){
     const g=w.lastGoal;
     rect(c,367,164,546,37,'#2e1c40e8',8);
-    text(c,`GOAL 100 × FLOW ${g.flow} × STREAK ${g.streak} = ${g.points}${g.volley===2?'  / VOLLEY ×2':''}`,640,188,19,'#ffe6ac','center',900);
+    text(c,`GOAL 100 × FLOW ${g.flow} × STREAK ${g.streak} = ${g.points}${g.volley===2?'  / VOLLEY ×2':''}`,640,188,21,'#ffe6ac','center',900);
   }
   if(w.messageTime>0&&w.mode==='play'){
     const label=w.message;const width=Math.max(260,label.length*14);
@@ -218,6 +218,8 @@ function drawResult(c,w){
     const a={...w.players[0],run:0},b={...w.players[1],run:0};
     rect(c,475,551,330,76,'#452c48',8);rect(c,492,544,296,12,'#f4d18c',3);
     drawPlayer(c,a,w,-1,{pos:{x:578,y:542},lift:true});drawPlayer(c,b,w,-1,{pos:{x:702,y:542},lift:true});trophy(c,640,432);
+    drawPlayer(c,w.players[2],w,2,{pos:{x:310,y:590}});drawPlayer(c,w.players[3],w,3,{pos:{x:970,y:590}});
+    for(let i=0;i<55;i++){const x=270+(i*137)%740,y=310+(i*67)%240;rect(c,x,y,3+i%3,4,i%2?C.orange:'#ffe4ac',1);}
     text(c,`FINAL  ${w.score[0]} – ${w.score[1]}  /  ${w.points[0]} POINTS`,640,602,22,'#ffe4ac','center',900);
     text(c,'KINGS ✓     →     HAWKS ✓     →     WOLVES ✓',640,652,20,C.chalk,'center');
     text(c,'ENTER / R  PLAY THE CUP AGAIN',640,691,15,C.ink,'center');
@@ -233,7 +235,7 @@ function drawResult(c,w){
 export function render(c,w){
   c.clearRect(0,0,1280,800);paintSunset(c,w);drawCourt(c);drawGoal(c,0);drawGoal(c,1);drawPassArc(c,w);
   const sorted=w.players.map((p,i)=>({p,i})).sort((a,b)=>a.p.y-b.p.y);
-  for(const {p,i} of sorted)drawPlayer(c,p,w,i);
+  for(const {p,i} of sorted)if(w.mode!=='champion')drawPlayer(c,p,w,i);
   drawBall(c,w);
   for(let i=0;i<w.particles.length;i++){
     const p=w.particles[i],q=project(p.x,p.y,20);c.save();c.translate(q.x,q.y);c.rotate(i+w.elapsed*4);rect(c,-3,-2,6,4,p.color,1);c.restore();

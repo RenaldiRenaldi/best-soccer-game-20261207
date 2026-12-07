@@ -7,5 +7,7 @@ export const RIVALS = [
   { name:'MIDNIGHT WOLVES', style:'DEFENCE + LETHAL COUNTERS', speed:110, pressure:0.52, counter:1.2, names:['JATI','SORA'], numbers:[10,6] }
 ];
 export const STEP = 1/60;
+export const MATCH_SECONDS = 90;
+export const WIN_GOALS = 5;
 export const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
 export const distance = (a,b) => Math.hypot(a.x-b.x,a.y-b.y);

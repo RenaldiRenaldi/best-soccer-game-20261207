@@ -20,6 +20,7 @@ export function rivalAI(w,dt) {
   const r=RIVALS[w.cup],b=w.ball,nearest=nearestPlayer(w,1);
   for(let i=2;i<4;i++){
     const p=w.players[i],carrier=w.players[b.owner];
+    if(p.beaten>0)continue;
     if(b.owner===i){
       p.think=(p.think||0)+dt;
       const pressure=w.players.some(q=>q.team===0&&distance(p,q)<100);

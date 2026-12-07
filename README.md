@@ -16,4 +16,6 @@ Every completed pass restores stamina and adds FLOW. Interceptions and steals br
 
 The code is split by responsibility under `game/src/`. All visual art is painted in Canvas and all audio is synthesized locally. Screenshot scenes are deterministic rehearsals through the actual soccer rules, not alternative painted mockups.
 
+Deterministic scenes: `?shot=cover`, `?shot=cup`, `?shot=pass`, `?shot=win`. The cover rehearses eight actual goals to reach 4–4, and the champion scene wins all three cup matches through the scoring rules.
+
 Licensed MIT. Build evidence and transcript bundle are recorded before handoff; this repository does not submit or seal an entry automatically.

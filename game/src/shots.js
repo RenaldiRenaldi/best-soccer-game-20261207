@@ -10,9 +10,9 @@ export function walkTo(w,index,x,y){
     movePlayer(p,x-p.x,y-p.y,false,STEP);updatePhysics(w,STEP);
   }
 }
-export function gainPossession(w,team){
+export function gainPossession(w,team,slot=0){
   const b=w.ball;if(b.owner>=0&&w.players[b.owner].team===team)return b.owner;
-  const index=team*2,q=w.players[b.owner];
+  const index=team*2+slot,q=w.players[b.owner];
   if(!q)throw new Error('Replay expected a kick-off carrier');
   walkTo(w,index,q.x+(team===0?-36:36),q.y);
   if(!tackle(w,index))throw new Error('Replay tackle did not win possession');
@@ -48,13 +48,13 @@ export function stageShot(name){
   if(name==='pass'){
     gainPossession(w,0);chainPasses(w,2);
     walkTo(w,0,490,200);walkTo(w,1,650,355);
-    walkTo(w,2,577,245);walkTo(w,3,825,325);
+    walkTo(w,2,560,315);walkTo(w,3,825,325);
     passBall(w,w.ball.owner);advance(w,.24);
     w.controlled=1;return w;
   }
   // Eight genuine goals, including a FLOW 3 / STREAK 2 / 600-point goal.
   for(const [n,team] of [0,0,1,1,1,1,0,0].entries())replayGoal(w,team,n===7?3:1);
-  gainPossession(w,0);chainPasses(w,3);
+  gainPossession(w,0,1);chainPasses(w,3);
   const i=w.ball.owner;
   walkTo(w,i,850,225);walkTo(w,1-i,715,360);
   walkTo(w,2,932,300);walkTo(w,3,785,115);

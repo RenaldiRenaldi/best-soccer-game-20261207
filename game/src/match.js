@@ -12,6 +12,7 @@ export function controlTeam(w,team,action,dt) {
   for(let j=team*2;j<team*2+2;j++)if(j!==i)teammateRun(w,j,dt);
 }
 export function stepMatch(w,action,dt,other=null) {
+  if(!Number.isFinite(dt)||dt<=0)return;
   if(action.pause && w.mode==='play')w.paused=!w.paused;
   if(w.paused)return;
   if(action.restart && (w.mode==='result'||w.mode==='champion')){w.cup=0;w.wins=[];resetMatch(w);w.mode='cup';return;}

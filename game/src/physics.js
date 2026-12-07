@@ -1,4 +1,4 @@
-import { FIELD, clamp, distance } from './config.js';
+import { FIELD, WIN_GOALS, clamp, distance } from './config.js';
 import { kickoff, scoreGoal, finishMatch } from './world.js';
 export function movePlayer(p,dx,dy,sprint,dt,speed=150) {
   const m=Math.hypot(dx,dy);p.run=m>0?p.run+dt*12:0;
@@ -17,8 +17,8 @@ export function passBall(w,index) {
   const target=w.players.findIndex((q,i)=>i!==index&&q.team===p.team);
   const q=w.players[target];
   b.owner=-1;b.fire=false;
-  b.flight={kind:'pass',team:p.team,from:index,target,sx:p.x,sy:p.y,tx:q.x,ty:q.y,t:0,duration:Math.max(.42,distance(p,q)/420),rise:48};
-  p.giveGo=1.6;w.message='GIVE & GO';w.messageTime=.6;
+  b.flight={kind:'pass',team:p.team,from:index,target,sx:p.x,sy:p.y,tx:q.x,ty:q.y,t:0,duration:Math.max(.42,distance(p,q)/420),rise:62};
+  p.giveGo=1.6;w.message=`${p.name} → ${q.name} / PASS IN FLIGHT`;w.messageTime=.8;
   w.events.push({type:'pass',from:index,target});return true;
 }
 export function shootBall(w,index,charge=.6,volley=false) {
@@ -54,7 +54,7 @@ export function updatePhysics(w,dt) {
     w.celebration=Math.max(0,w.celebration-dt);
     if(w.celebration===0){
       const t=w.lastGoal.team;
-      if(w.golden||w.score[t]>=5||(w.time<=0&&w.score[0]!==w.score[1]))finishMatch(w,w.score[0]>w.score[1]?0:1);
+      if(w.golden||w.score[t]>=WIN_GOALS||(w.time<=0&&w.score[0]!==w.score[1]))finishMatch(w,w.score[0]>w.score[1]?0:1);
       else kickoff(w,1-t);
     }return;
   }
