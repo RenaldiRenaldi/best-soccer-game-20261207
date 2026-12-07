@@ -48,7 +48,8 @@ export function tackle(w,index) {
 export function updatePhysics(w,dt) {
   w.elapsed+=dt;w.messageTime=Math.max(0,w.messageTime-dt);
   for(const p of w.players){p.cooldown=Math.max(0,p.cooldown-dt);p.beaten=Math.max(0,p.beaten-dt);p.giveGo=Math.max(0,(p.giveGo||0)-dt);p.stamina=clamp(p.stamina+dt*5,0,100);}
-  for(const p of w.particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=210*dt;p.life-=dt;}
+  const effectStep=w.celebration>0?dt*.35:dt;
+  for(const p of w.particles){p.x+=p.vx*effectStep;p.y+=p.vy*effectStep;p.vy+=210*effectStep;p.life-=dt;}
   w.particles=w.particles.filter(p=>p.life>0);
   if(w.celebration>0){
     w.celebration=Math.max(0,w.celebration-dt);

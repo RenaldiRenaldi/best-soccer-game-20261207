@@ -233,14 +233,16 @@ function drawResult(c,w){
   }
 }
 export function render(c,w){
-  c.clearRect(0,0,1280,800);paintSunset(c,w);drawCourt(c);drawGoal(c,0);drawGoal(c,1);drawPassArc(c,w);
+  c.clearRect(0,0,1280,800);c.save();
+  if(w.celebration>1.65){const force=(w.celebration-1.65)*11;c.translate(Math.sin(w.elapsed*76)*force,Math.cos(w.elapsed*89)*force);}
+  paintSunset(c,w);drawCourt(c);drawGoal(c,0);drawGoal(c,1);drawPassArc(c,w);
   const sorted=w.players.map((p,i)=>({p,i})).sort((a,b)=>a.p.y-b.p.y);
   for(const {p,i} of sorted)if(w.mode!=='champion')drawPlayer(c,p,w,i);
   drawBall(c,w);
   for(let i=0;i<w.particles.length;i++){
     const p=w.particles[i],q=project(p.x,p.y,20);c.save();c.translate(q.x,q.y);c.rotate(i+w.elapsed*4);rect(c,-3,-2,6,4,p.color,1);c.restore();
   }
-  drawScoreboard(c,w);drawBanner(c,w);drawHUD(c,w);
+  c.restore();drawScoreboard(c,w);drawBanner(c,w);drawHUD(c,w);
   if(w.mode==='cup')drawCup(c,w);
   if(w.mode==='result'||w.mode==='champion')drawResult(c,w);
   if(w.paused){rect(c,420,290,440,176,'#281544f5',18);text(c,'HALF A BREATH',640,355,32,C.chalk,'center',900);text(c,'ESC / P TO RESUME',640,409,18,'#ffce95','center');}
