@@ -58,9 +58,12 @@ export function stageShot(name){
   const i=w.ball.owner;
   walkTo(w,i,850,225);walkTo(w,1-i,715,360);
   walkTo(w,2,932,300);walkTo(w,3,785,115);
-  if(w.time<12)throw new Error(`Cover rehearsal ran too long: ${w.time}`);
-  advance(w,w.time-12);
-  w.players[i].charge=1;w.charge=1;w.controlled=i;
-  w.message='FLOW 3 / FIRE SHOT READY';w.messageTime=1;
+  // Let the real tied-match clock trigger golden goal before OBI releases.
+  advance(w,w.time+STEP);
+  if(!w.golden||w.time!==0)throw new Error('Cover did not reach golden goal');
+  w.controlled=i;
+  shootBall(w,i,1);
+  advance(w,6*STEP);
+  if(w.score[0]!==4||w.score[1]!==4||!w.ball.flight?.fire)throw new Error('Cover missed the in-flight fire shot');
   return w;
 }
