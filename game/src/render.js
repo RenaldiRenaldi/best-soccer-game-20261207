@@ -214,16 +214,20 @@ function drawCup(c,w){
   text(c,'MOVE  WASD / ARROWS     X  PASS     SPACE  CHARGE + RELEASE',640,651,13,'#dcc0d4','center');
 }
 function trophy(c,x,y){
-  path(c,[[x-25,y-28],[x+25,y-28],[x+20,y+5],[x+8,y+17],[x-8,y+17],[x-20,y+5]],'#ffd277','#613d47',4);
-  for(const s of [-1,1]){c.beginPath();c.moveTo(x+s*24,y-21);c.bezierCurveTo(x+s*55,y-32,x+s*48,y+15,x+s*16,y+5);c.strokeStyle='#ffda80';c.lineWidth=7;c.stroke();}
-  rect(c,x-6,y+13,12,20,'#ffe6a5',2);rect(c,x-26,y+31,52,12,'#b07b41',3);line(c,x-14,y-19,x+12,y-19,'#fff3c9',4);
+  c.save();c.translate(x,y);c.scale(1.6,1.6);x=0;y=0;
+  c.shadowColor='#ffc52f';c.shadowBlur=20;
+  path(c,[[x-25,y-28],[x+25,y-28],[x+20,y+5],[x+8,y+17],[x-8,y+17],[x-20,y+5]],'#ffcb23','#75400f',4);
+  for(const s of [-1,1]){c.beginPath();c.moveTo(x+s*24,y-21);c.bezierCurveTo(x+s*55,y-32,x+s*48,y+15,x+s*16,y+5);c.strokeStyle='#ffd12c';c.lineWidth=7;c.stroke();}
+  c.shadowBlur=0;
+  rect(c,x-6,y+13,12,20,'#ffe77a',2);rect(c,x-26,y+31,52,12,'#d99413',3);line(c,x-14,y-19,x+12,y-19,'#fff8c2',4);
+  c.restore();
 }
 function drawResult(c,w){
   if(w.mode==='champion'){
     rect(c,218,166,844,142,'#281544ee',20);text(c,'CHAMPIONS OF THE',640,209,28,'#ffe4ac','center',900);text(c,'SUNSET SHORE',640,261,52,C.chalk,'center',900);
     const a={...w.players[0],run:0},b={...w.players[1],run:0};
     rect(c,475,551,330,76,'#452c48',8);rect(c,492,544,296,12,'#f4d18c',3);
-    drawPlayer(c,a,w,-1,{pos:{x:578,y:542},lift:true});drawPlayer(c,b,w,-1,{pos:{x:702,y:542},lift:true});trophy(c,640,432);
+    drawPlayer(c,a,w,-1,{pos:{x:578,y:542},lift:true});drawPlayer(c,b,w,-1,{pos:{x:702,y:542},lift:true});trophy(c,640,390);
     drawPlayer(c,w.players[2],w,2,{pos:{x:310,y:590}});drawPlayer(c,w.players[3],w,3,{pos:{x:970,y:590}});
     for(let i=0;i<55;i++){const x=270+(i*137)%740,y=310+(i*67)%240;rect(c,x,y,3+i%3,4,i%2?C.orange:'#ffe4ac',1);}
     text(c,`FINAL  ${w.score[0]} – ${w.score[1]}  /  ${w.points[0]} POINTS`,640,602,22,'#ffe4ac','center',900);
