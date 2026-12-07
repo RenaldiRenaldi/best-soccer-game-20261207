@@ -63,7 +63,8 @@ export function stageShot(name){
   if(!w.golden||w.time!==0)throw new Error('Cover did not reach golden goal');
   w.controlled=i;
   shootBall(w,i,1);
-  advance(w,6*STEP);
+  // Earlier release frame leaves room between the flame and the goal mouth.
+  advance(w,4*STEP);
   if(w.score[0]!==4||w.score[1]!==4||!w.ball.flight?.fire)throw new Error('Cover missed the in-flight fire shot');
   return w;
 }
